@@ -21,6 +21,7 @@ ALLOWED_ENVIRONMENTS = {
     "homol",
     "staging",
     "hotfix",
+    "preprod",
     "prod",
     "hml",
     "dev",
@@ -46,7 +47,9 @@ def _quote_env(value: str) -> str:
 def _preflight() -> str:
     environment = OVERRIDES["ENVIRONMENT"]
     if environment not in ALLOWED_ENVIRONMENTS:
-        allowed = ", ".join(sorted({"ghost", "homol", "staging", "hotfix", "prod"}))
+        allowed = ", ".join(
+            sorted({"ghost", "homol", "staging", "hotfix", "preprod", "prod"})
+        )
         return f"ENVIRONMENT inválido: {environment!r}. Use: {allowed}."
 
     missing = [

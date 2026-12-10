@@ -137,7 +137,7 @@ copy .env.exemplo .env
 cp .env.exemplo .env
 ```
 
-Edite o `.env` com credenciais e UUIDs reais. Prefira ambientes de QA (`homol`, `staging`, `hotfix`). Evite `prod` na automação local, salvo necessidade explícita.
+Edite o `.env` com credenciais e UUIDs reais. Prefira ambientes de QA (`homol`, `staging`, `hotfix`, `preprod`). Evite `prod` na automação local, salvo necessidade explícita.
 
 ## Configuração (.env)
 
@@ -145,7 +145,7 @@ Copie de `.env.exemplo`. Variáveis principais:
 
 | Variável | Padrão | Descrição |
 |----------|--------|-----------|
-| `ENVIRONMENT` | `homol` | `prod`, `homol`, `staging`, `hotfix` |
+| `ENVIRONMENT` | `homol` | `prod`, `homol`, `staging`, `hotfix`, `preprod` |
 | `D4S_USERNAME` | — | E-mail (opcional; `D4S_` evita conflito com `USERNAME` do Windows) |
 | `D4S_PASSWORD` | — | Senha (opcional para API) |
 | `TOKEN_API` | — | Token da API (**obrigatório**) |
@@ -175,6 +175,7 @@ Pins (`PAGE_*`, `POS_*`, `EXPECTED_PIN_*`) também ficam no `.env` — ver `.env
 | `homol` | `https://homol.d4sign.com.br/api/v1` |
 | `staging` | `https://stage.d4sign.com.br/api/v1` |
 | `hotfix` | `https://hotfix.d4sign.com.br/api/v1` |
+| `preprod` | `https://preprod.d4sign.com.br/api/v1` |
 
 ### Ambiente efetivo (importante)
 
@@ -184,6 +185,7 @@ O `behave.ini` define `env = hml` (alias de **homol**), que **sobrescreve** o `E
 # Forçar outro ambiente na linha de comando
 python -m behave -D env=prod
 python -m behave -D env=staging
+python -m behave -D env=preprod
 ```
 
 Ou altere `[behave.userdata] env` no `behave.ini`.

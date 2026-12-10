@@ -68,6 +68,7 @@ class Config:
         "homol": "https://homol.d4sign.com.br",
         "staging": "https://stage.d4sign.com.br",
         "hotfix": "https://hotfix.d4sign.com.br",
+        "preprod": "https://preprod.d4sign.com.br",
         "prod": "https://secure.d4sign.com.br",
     }
 
